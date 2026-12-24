@@ -147,8 +147,9 @@ Create a new short link.
   - `CustomLandingId` (string?, optional): Custom slug, 4-32 lowercase letters, digits or hyphens (Starter plan and above)
   - `Tag` (string?, optional): Custom tag for grouping/filtering
   - `RefId` (string?, optional): External reference ID from your system
-  - `IsEnableLandingPage` (bool?, optional): `true` shows visitors a page with your `PageInfo` title and description and a Continue button instead of redirecting straight away
-  - `PageInfo` (`ShortLinkPageInfoModel?`): `Title` and `Description`; both required when `IsEnableLandingPage` is `true`
+  - `IsEnableLandingPage` (bool?, optional): `true` shows visitors a page instead of redirecting straight away
+  - `LandingPageMode` (string?, optional): which page, a value of `LandingPageModes`. `Confirm` (the default) shows the destination, your `PageInfo` and a Continue button; `Auto` loads your Google Analytics and pixels, then forwards by itself in under a second
+  - `PageInfo` (`ShortLinkPageInfoModel?`): `Title` and `Description` of the `Confirm` page; an empty one is filled from the destination page
   - `AndroidUrl`, `IosUrl` (string?, optional): app deep links (see below)
 
 **Returns:** `Task<ShortLinkModel>` - Created short link details
