@@ -453,6 +453,27 @@ await qrCodes.UpdateURLAsync(qr.Id!, new QRCodeUpdateURLRequestModel
 }, qr.Version);
 ```
 
+#### Retargeting pixels (dynamic codes, Pro plan and above)
+
+`Pixels` fires up to five ad-platform pixels, one per provider
+(`QRCodePixelProviders`), when the code is scanned. The first time, set
+`PixelsConsentAcknowledged = true`: you confirm a lawful basis for tracking your
+visitors. Leave `Pixels` null on an update to keep the stored ones; an empty
+list removes them. Pixels do not fire for visitors in the EU, the UK and
+Switzerland, or for browsers that send Global Privacy Control.
+
+```csharp
+await qrCodes.CreateURLAsync(new QRCodeCreateURLRequestModel
+{
+    Name = "Menu",
+    TemplateId = "template_123",
+    Mode = QRCodeMode.Dynamic,
+    Url = new QRCodeUrlTargetModel { Url = "https://example.com/menu" },
+    Pixels = [new QRCodePixelModel { Provider = QRCodePixelProviders.Meta, Id = "1234567890" }],
+    PixelsConsentAcknowledged = true
+});
+```
+
 ---
 
 ### Retrieving QR Codes

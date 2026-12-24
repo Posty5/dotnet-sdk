@@ -107,6 +107,8 @@ public partial class QRCodeClient
             data.PageInfo,
             data.Mode,
             access = AccessPayload(data),
+            data.Pixels,
+            data.PixelsConsentAcknowledged,
             options = new
             {
                 text = qrCodeTarget.freeText.text
@@ -164,6 +166,8 @@ public partial class QRCodeClient
             data.PageInfo,
             data.Mode,
             access = AccessPayload(data),
+            data.Pixels,
+            data.PixelsConsentAcknowledged,
             qrCodeTarget,
             templateType = "user",
             createdFrom = _http.ResolveCreatedFrom(CreatedFromDefaults.Package)
@@ -221,6 +225,8 @@ public partial class QRCodeClient
             data.PageInfo,
             data.Mode,
             access = AccessPayload(data),
+            data.Pixels,
+            data.PixelsConsentAcknowledged,
             qrCodeTarget,
             templateType = "user",
             createdFrom = _http.ResolveCreatedFrom(CreatedFromDefaults.Package)
@@ -273,6 +279,8 @@ public partial class QRCodeClient
             data.PageInfo,
             data.Mode,
             access = AccessPayload(data),
+            data.Pixels,
+            data.PixelsConsentAcknowledged,
             qrCodeTarget,
             templateType = "user",
             createdFrom = _http.ResolveCreatedFrom(CreatedFromDefaults.Package)
@@ -326,6 +334,8 @@ public partial class QRCodeClient
             data.PageInfo,
             data.Mode,
             access = AccessPayload(data),
+            data.Pixels,
+            data.PixelsConsentAcknowledged,
             qrCodeTarget,
             templateType = "user",
             createdFrom = _http.ResolveCreatedFrom(CreatedFromDefaults.Package)
@@ -377,6 +387,8 @@ public partial class QRCodeClient
             data.PageInfo,
             data.Mode,
             access = AccessPayload(data),
+            data.Pixels,
+            data.PixelsConsentAcknowledged,
             qrCodeTarget,
             templateType = "user",
             createdFrom = _http.ResolveCreatedFrom(CreatedFromDefaults.Package)
@@ -430,6 +442,8 @@ public partial class QRCodeClient
             data.PageInfo,
             data.Mode,
             access = AccessPayload(data),
+            data.Pixels,
+            data.PixelsConsentAcknowledged,
             qrCodeTarget,
             templateType = "user",
             createdFrom = _http.ResolveCreatedFrom(CreatedFromDefaults.Package)
@@ -489,6 +503,8 @@ public partial class QRCodeClient
             data.PageInfo,
             data.Mode,
             access = AccessPayload(data),
+            data.Pixels,
+            data.PixelsConsentAcknowledged,
             options = new
             {
                 text = qrCodeTarget.freeText.text
@@ -551,6 +567,8 @@ public partial class QRCodeClient
             data.PageInfo,
             data.Mode,
             access = AccessPayload(data),
+            data.Pixels,
+            data.PixelsConsentAcknowledged,
             qrCodeTarget,
             templateType = "user",
             createdFrom = _http.ResolveCreatedFrom(CreatedFromDefaults.Package)
@@ -613,6 +631,8 @@ public partial class QRCodeClient
             data.PageInfo,
             data.Mode,
             access = AccessPayload(data),
+            data.Pixels,
+            data.PixelsConsentAcknowledged,
             qrCodeTarget,
             templateType = "user",
             createdFrom = _http.ResolveCreatedFrom(CreatedFromDefaults.Package)
@@ -670,6 +690,8 @@ public partial class QRCodeClient
             data.PageInfo,
             data.Mode,
             access = AccessPayload(data),
+            data.Pixels,
+            data.PixelsConsentAcknowledged,
             qrCodeTarget,
             templateType = "user",
             createdFrom = _http.ResolveCreatedFrom(CreatedFromDefaults.Package)
@@ -728,6 +750,8 @@ public partial class QRCodeClient
             data.PageInfo,
             data.Mode,
             access = AccessPayload(data),
+            data.Pixels,
+            data.PixelsConsentAcknowledged,
             qrCodeTarget,
             templateType = "user",
             createdFrom = _http.ResolveCreatedFrom(CreatedFromDefaults.Package)
@@ -784,6 +808,8 @@ public partial class QRCodeClient
             data.PageInfo,
             data.Mode,
             access = AccessPayload(data),
+            data.Pixels,
+            data.PixelsConsentAcknowledged,
             qrCodeTarget,
             templateType = "user",
             createdFrom = _http.ResolveCreatedFrom(CreatedFromDefaults.Package)
@@ -842,6 +868,8 @@ public partial class QRCodeClient
             data.PageInfo,
             data.Mode,
             access = AccessPayload(data),
+            data.Pixels,
+            data.PixelsConsentAcknowledged,
             qrCodeTarget,
             templateType = "user",
             createdFrom = _http.ResolveCreatedFrom(CreatedFromDefaults.Package)
