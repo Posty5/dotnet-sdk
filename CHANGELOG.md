@@ -13,6 +13,8 @@ Needs the API release with the redirect mode; an older API refuses the new field
 - `LandingPageMode` (values in `LandingPageModes`) on the create and update requests and on returned links. It picks
   the page visitors see while `IsEnableLandingPage` is true: `confirm` (the default, as before) waits for Continue;
   `auto` loads the owner's Google Analytics and pixels, then forwards by itself. Null on update keeps the stored mode.
+- `PixelsMode` (values in `LinkPixelsModes`) on create, update, `SetRulesAsync` and returned links: the pixels of the
+  account settings, the link's own, or none. Needs the API release with account tracking.
 
 ### Changed
 

@@ -298,6 +298,9 @@ public class ShortLinkFullDetailsModel : ShortLinkModel
 
     /// <summary>When the pixel lawful-basis attestation was given.</summary>
     public DateTimeOffset? PixelsAcknowledgedAt { get; set; }
+
+    /// <summary>Value of <see cref="LinkPixelsModes"/>; <c>null</c> means <c>own</c> when there are pixels, otherwise <c>account</c>.</summary>
+    public string? PixelsMode { get; set; }
 }
 
 /// <summary>

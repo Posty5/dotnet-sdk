@@ -36,6 +36,7 @@ internal static class ShortLinkRequestBodyHelper
 
         AddIfSet(body, "pixels", rules.Pixels);
         AddIfSet(body, "pixelsConsentAcknowledged", rules.PixelsConsentAcknowledged);
+        AddIfSet(body, "pixelsMode", rules.PixelsMode);
     }
 
     /// <summary>Adds tags, campaign, health and the rule sections.</summary>
