@@ -480,12 +480,6 @@ public class QRCodeModel : Posty5.Core.Models.IVersioned
 
     /// <summary>The code's scan rules; <c>null</c> when it has none.</summary>
     public QRCodeAccessModel? Access { get; set; }
-
-    /// <summary>Retargeting pixels. Returned by <c>GetAsync</c> only.</summary>
-    public List<QRCodePixelModel>? Pixels { get; set; }
-
-    /// <summary>When the lawful basis for the pixels was confirmed. Returned by <c>GetAsync</c> only.</summary>
-    public DateTime? PixelsAcknowledgedAt { get; set; }
     
     /// <summary>
     /// Preview reasons (moderation scores)
@@ -618,45 +612,6 @@ public class QRCodeRequestBaseModel
     /// </summary>
     [JsonIgnore]
     public bool ClearAccess { get; set; }
-
-    /// <summary>
-    /// Retargeting pixels fired on a scan (dynamic codes only, Pro plan and above): at most five,
-    /// one per provider. Omitted (<c>null</c>): an update keeps the stored pixels; an empty list
-    /// removes them. The API answers 400 for a static code and 403 below Pro.
-    /// </summary>
-    public List<QRCodePixelModel>? Pixels { get; set; }
-
-    /// <summary>
-    /// Must be <c>true</c> when pixels are first set: you attest a lawful basis for tracking your visitors.
-    /// </summary>
-    public bool? PixelsConsentAcknowledged { get; set; }
-}
-
-/// <summary>Ad platforms whose pixel a dynamic QR code can fire.</summary>
-public static class QRCodePixelProviders
-{
-    /// <summary>Meta (Facebook) pixel</summary>
-    public const string Meta = "meta";
-    /// <summary>Google Ads tag</summary>
-    public const string GoogleAds = "googleAds";
-    /// <summary>TikTok pixel</summary>
-    public const string TikTok = "tiktok";
-    /// <summary>LinkedIn Insight tag</summary>
-    public const string LinkedIn = "linkedin";
-    /// <summary>X (Twitter) pixel</summary>
-    public const string X = "x";
-    /// <summary>Pinterest tag</summary>
-    public const string Pinterest = "pinterest";
-}
-
-/// <summary>One retargeting pixel of a dynamic QR code.</summary>
-public class QRCodePixelModel
-{
-    /// <summary>Value of <see cref="QRCodePixelProviders"/>.</summary>
-    public string Provider { get; set; } = string.Empty;
-
-    /// <summary>Pixel id, checked by the API against the provider's format.</summary>
-    public string Id { get; set; } = string.Empty;
 }
 
 /// <summary>

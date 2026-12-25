@@ -275,8 +275,6 @@ public partial class QRCodeClient
             data.PageInfo,
             data.Mode,
             access = AccessPayload(data),
-            data.Pixels,
-            data.PixelsConsentAcknowledged,
             qrCodeTarget,
             templateType = "user",
             createdFrom = _http.ResolveCreatedFrom(CreatedFromDefaults.Package)

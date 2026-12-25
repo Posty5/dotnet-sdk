@@ -19,14 +19,6 @@ Needs the API release with the redirect mode; an older API refuses the new field
 - `PageInfo.Title` and `PageInfo.Description` are no longer required while the landing page is on: the API fills an
   empty one from the destination page.
 
-## Unreleased — Posty5.QRCode: retargeting pixels
-
-### Added
-
-- `Pixels` (`List<QRCodePixelModel>`) and `PixelsConsentAcknowledged` on every create / update request (dynamic codes
-  only, Pro plan and above; an empty list removes them), and `Pixels` / `PixelsAcknowledgedAt` on `GetAsync`.
-  `QRCodePixelProviders` lists the providers. Needs the API release with QR code pixels.
-
 ## Posty5.SocialPublisherWorkspace 4.1.0 and Posty5.SocialPublisherPost 5.3.0 — Default comments
 
 ### Added
