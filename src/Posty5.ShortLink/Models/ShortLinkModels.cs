@@ -194,6 +194,12 @@ public class ShortLinkModel : Posty5.Core.Models.IVersioned
     public bool? IsEnableLandingPage { get; set; }
 
     /// <summary>
+    /// Which page visitors see while <see cref="IsEnableLandingPage"/> is
+    /// <c>true</c>: a value of <see cref="LandingPageModes"/>. The API answers <c>confirm</c> for a link stored without one.
+    /// </summary>
+    public string? LandingPageMode { get; set; }
+
+    /// <summary>
     /// Never returned by the API; always <c>null</c>.
     /// </summary>
     [Obsolete(ShortLinkConst.MonetizationObsolete)]
@@ -292,6 +298,9 @@ public class ShortLinkFullDetailsModel : ShortLinkModel
 
     /// <summary>When the pixel lawful-basis attestation was given.</summary>
     public DateTimeOffset? PixelsAcknowledgedAt { get; set; }
+
+    /// <summary>Value of <see cref="LinkPixelsModes"/>; <c>null</c> means <c>own</c> when there are pixels, otherwise <c>account</c>.</summary>
+    public string? PixelsMode { get; set; }
 }
 
 /// <summary>
@@ -335,16 +344,21 @@ public class ShortLinkCreateRequestModel : ShortLinkControlsRequestModel
     public string? CustomLandingId { get; set; }
 
     /// <summary>
-    /// <c>true</c>: visitors see an interstitial page with
-    /// <see cref="PageInfo"/>'s title and description and a Continue button,
+    /// <c>true</c>: visitors see a page (<see cref="LandingPageMode"/> picks which)
     /// instead of being redirected straight away. Omitted (<c>null</c>): the
     /// API stores <c>false</c>.
     /// </summary>
     public bool? IsEnableLandingPage { get; set; }
 
     /// <summary>
-    /// Landing page title and description. Both are required when
-    /// <see cref="IsEnableLandingPage"/> is <c>true</c>.
+    /// Which page visitors see while <see cref="IsEnableLandingPage"/> is
+    /// <c>true</c>: a value of <see cref="LandingPageModes"/>. Omitted (<c>null</c>): the API uses <c>confirm</c>.
+    /// </summary>
+    public string? LandingPageMode { get; set; }
+
+    /// <summary>
+    /// Title and description of the <c>confirm</c> page. An empty one is filled
+    /// from the destination page.
     /// </summary>
     public ShortLinkPageInfoModel? PageInfo { get; set; }
 
@@ -432,8 +446,14 @@ public class ShortLinkUpdateRequestModel : ShortLinkControlsRequestModel
     public bool? IsEnableLandingPage { get; set; }
 
     /// <summary>
-    /// Landing page title and description. Both are required when
-    /// <see cref="IsEnableLandingPage"/> is <c>true</c>.
+    /// Which page visitors see while <see cref="IsEnableLandingPage"/> is
+    /// <c>true</c>: a value of <see cref="LandingPageModes"/>. <c>null</c> (the default) is not sent, and the API keeps the stored mode.
+    /// </summary>
+    public string? LandingPageMode { get; set; }
+
+    /// <summary>
+    /// Title and description of the <c>confirm</c> page. An empty one is filled
+    /// from the destination page.
     /// </summary>
     public ShortLinkPageInfoModel? PageInfo { get; set; }
 

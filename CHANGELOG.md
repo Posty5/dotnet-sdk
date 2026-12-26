@@ -4,6 +4,23 @@ All notable changes to the Posty5 .NET SDK will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Posty5.ShortLink 4.2.0 — Redirect mode
+
+Needs the API release with the redirect mode; an older API refuses the new field.
+
+### Added
+
+- `LandingPageMode` (values in `LandingPageModes`) on the create and update requests and on returned links. It picks
+  the page visitors see while `IsEnableLandingPage` is true: `confirm` (the default, as before) waits for Continue;
+  `auto` loads the owner's Google Analytics and pixels, then forwards by itself. Null on update keeps the stored mode.
+- `PixelsMode` (values in `LinkPixelsModes`) on create, update, `SetRulesAsync` and returned links: the pixels of the
+  account settings, the link's own, or none. Needs the API release with account tracking.
+
+### Changed
+
+- `PageInfo.Title` and `PageInfo.Description` are no longer required while the landing page is on: the API fills an
+  empty one from the destination page.
+
 ## Posty5.SocialPublisherWorkspace 4.1.0 and Posty5.SocialPublisherPost 5.3.0 — Default comments
 
 ### Added

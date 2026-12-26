@@ -9,9 +9,9 @@ namespace Posty5.ShortLink;
 
 /// <summary>
 /// Link campaigns: named groups of short links with optional default UTM (copied
-/// into a link's empty UTM fields when it is saved with the campaign). Create and
-/// update need the <c>urlShortener.campaigns</c> feature; a plan without it gets
-/// the API's 403.
+/// into a link's empty UTM fields when it is saved with the campaign). Campaigns are
+/// open on every plan. Setting a link's <c>CampaignId</c> needs the
+/// <c>urlShortener.campaigns</c> feature; a plan without it gets the API's 403.
 /// </summary>
 public class LinkCampaignClient
 {

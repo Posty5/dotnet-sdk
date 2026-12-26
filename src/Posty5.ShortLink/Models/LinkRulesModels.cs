@@ -196,6 +196,17 @@ public class LinkUtmModel
     public string? Content { get; set; }
 }
 
+/// <summary>Whose pixels a link uses.</summary>
+public static class LinkPixelsModes
+{
+    /// <summary>The pixels of the account settings, only on a page the link opens</summary>
+    public const string Account = "account";
+    /// <summary>The link's own <c>Pixels</c></summary>
+    public const string Own = "own";
+    /// <summary>No pixel</summary>
+    public const string None = "none";
+}
+
 /// <summary>One retargeting pixel; one per provider, max 5.</summary>
 public class LinkPixelModel
 {
@@ -265,6 +276,8 @@ public class LinkRulesSectionsModel
     public IReadOnlyList<LinkPixelModel>? Pixels { get; set; }
     /// <summary>Must be <c>true</c> the first time pixels are set (lawful-basis attestation).</summary>
     public bool? PixelsConsentAcknowledged { get; set; }
+    /// <summary>Value of <see cref="LinkPixelsModes"/>. Left out: <c>own</c> when the link has pixels, otherwise <c>account</c>.</summary>
+    public string? PixelsMode { get; set; }
 }
 
 /// <summary>

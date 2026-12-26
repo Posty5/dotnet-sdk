@@ -70,7 +70,7 @@ public class LinkCampaignDetailsModel : LinkCampaignModel
     public long TotalVisits { get; set; }
 }
 
-/// <summary><c>POST /api/link-campaign</c>. Feature key <c>urlShortener.campaigns</c> (plan-gated).</summary>
+/// <summary><c>POST /api/link-campaign</c>. Open on every plan.</summary>
 public class LinkCampaignCreateRequestModel
 {
     /// <summary>Name, trimmed</summary>

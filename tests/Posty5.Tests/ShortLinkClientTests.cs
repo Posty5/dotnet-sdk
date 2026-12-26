@@ -415,6 +415,7 @@ public class ShortLinkClientPayloadTests : IDisposable
             RefId = "REF-1",
             Tag = "campaign",
             IsEnableLandingPage = true,
+            LandingPageMode = LandingPageModes.Auto,
             PageInfo = new ShortLinkPageInfoModel { Title = "Spring", Description = "Up to 40% off" },
             AndroidUrl = "myapp://item/1",
             IosUrl = "myapp://item/2",
@@ -435,6 +436,7 @@ public class ShortLinkClientPayloadTests : IDisposable
         Assert.Equal("REF-1", root.GetProperty("refId").GetString());
         Assert.Equal("campaign", root.GetProperty("tag").GetString());
         Assert.True(root.GetProperty("isEnableLandingPage").GetBoolean());
+        Assert.Equal("auto", root.GetProperty("landingPageMode").GetString());
         Assert.Equal("Spring", root.GetProperty("pageInfo").GetProperty("title").GetString());
         Assert.Equal("Up to 40% off", root.GetProperty("pageInfo").GetProperty("description").GetString());
         Assert.Equal("myapp://item/1", root.GetProperty("androidUrl").GetString());
@@ -452,7 +454,7 @@ public class ShortLinkClientPayloadTests : IDisposable
 
         using var json = JsonDocument.Parse(_server.Requests.Single().Body);
         var root = json.RootElement;
-        foreach (var key in new[] { "refId", "tag", "customLandingId", "isEnableLandingPage", "pageInfo", "androidUrl", "iosUrl", "isEnableMonetization" })
+        foreach (var key in new[] { "refId", "tag", "customLandingId", "isEnableLandingPage", "landingPageMode", "pageInfo", "androidUrl", "iosUrl", "isEnableMonetization" })
         {
             Assert.False(root.TryGetProperty(key, out _), $"'{key}' should not be sent when unset");
         }
@@ -544,7 +546,7 @@ public class ShortLinkClientPayloadTests : IDisposable
     [Fact]
     public async Task Responses_IgnoreIsEnableMonetization_AndReadListFields()
     {
-        _server.ResultJson = "{\"items\":[{\"_id\":\"l1\",\"isEnableMonetization\":true,\"numberOfVisitors\":7,\"isEnableLandingPage\":true,\"status\":\"approved\"}]}";
+        _server.ResultJson = "{\"items\":[{\"_id\":\"l1\",\"isEnableMonetization\":true,\"numberOfVisitors\":7,\"isEnableLandingPage\":true,\"landingPageMode\":\"auto\",\"status\":\"approved\"}]}";
 
         var item = Assert.Single((await _client.ListAsync()).Items);
 
@@ -553,6 +555,7 @@ public class ShortLinkClientPayloadTests : IDisposable
 #pragma warning restore CS0618
         Assert.Equal(7, item.NumberOfVisitors);
         Assert.True(item.IsEnableLandingPage);
+        Assert.Equal(LandingPageModes.Auto, item.LandingPageMode);
         Assert.Equal(ShortLinkStatusType.Approved, item.Status);
     }
 

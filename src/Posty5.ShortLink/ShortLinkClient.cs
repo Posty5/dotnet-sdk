@@ -219,6 +219,7 @@ public partial class ShortLinkClient
         ShortLinkRequestBodyHelper.AddIfSet(data, "tag", request.Tag);
 #pragma warning restore CS0618
         ShortLinkRequestBodyHelper.AddIfSet(data, "isEnableLandingPage", request.IsEnableLandingPage);
+        ShortLinkRequestBodyHelper.AddIfSet(data, "landingPageMode", request.LandingPageMode);
         ShortLinkRequestBodyHelper.AddIfSet(data, "pageInfo", request.PageInfo);
         ShortLinkRequestBodyHelper.AddIfSet(data, "androidUrl", request.AndroidUrl);
         ShortLinkRequestBodyHelper.AddIfSet(data, "iosUrl", request.IosUrl);
@@ -266,6 +267,7 @@ public partial class ShortLinkClient
         ShortLinkRequestBodyHelper.AddIfSet(data, "tag", request.Tag);
 #pragma warning restore CS0618
         ShortLinkRequestBodyHelper.AddIfSet(data, "isEnableLandingPage", request.IsEnableLandingPage);
+        ShortLinkRequestBodyHelper.AddIfSet(data, "landingPageMode", request.LandingPageMode);
         ShortLinkRequestBodyHelper.AddIfSet(data, "pageInfo", request.PageInfo);
         ShortLinkRequestBodyHelper.AddIfSet(data, "androidUrl", request.AndroidUrl);
         ShortLinkRequestBodyHelper.AddIfSet(data, "iosUrl", request.IosUrl);
