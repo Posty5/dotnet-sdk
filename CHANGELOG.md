@@ -78,7 +78,7 @@ Needs the API release with the redirect mode; an older API refuses the new field
   fails with `WebhookSignatureException` (`TimestampOutOfRange`) instead of
   letting `ArgumentOutOfRangeException` escape `WebhookSignature.Verify`.
 
-## Posty5.Core 5.0.0, Posty5.Account 4.0.0; Posty5.Store removed - unreleased (the store moved to Storvivo)
+## Posty5.Core 5.0.0, Posty5.Account 4.0.0; Posty5.Store removed - 2026-12-31 (the store moved to Storvivo)
 
 The Online Store Builder left Posty5 on 2026-10-26 (owner decision D22): it is
 now Storvivo (storvivo.com), a separate platform with its own .NET SDK,
@@ -109,7 +109,7 @@ The other packages have no API change. Packed from this release, they depend on
 - Deprecate every `Posty5.Store` version on NuGet (reason: legacy), naming
   `Storvivo.Sdk` as the alternate package. Not done by this change.
 
-## Posty5.ShortLink 4.1.0, Posty5.QRCode 4.2.0, Posty5.HtmlHosting 4.1.0, Posty5.SocialPublisherPost 5.1.0, Posty5.Core 4.1.0 - unreleased (list date filters)
+## Posty5.ShortLink 4.1.0, Posty5.QRCode 4.2.0, Posty5.HtmlHosting 4.1.0, Posty5.SocialPublisherPost 5.1.0, Posty5.Core 4.1.0 - published 2026-12-31 in later versions (list date filters)
 
 Additive minors (redesign-dashboards SDK-02). Needs the API release with the
 list date filters (API-03) for short links, QR codes and HTML pages; the post
