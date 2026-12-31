@@ -9,6 +9,9 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # NuGet trusted publishing
 
     steps:
       - name: Checkout code
@@ -41,9 +44,17 @@ jobs:
       - name: List created packages
         run: ls -lh ./nupkg/*.nupkg
 
+      # Trusted publishing: nuget.org trusts this file in this repository and
+      # gives a key that lasts one hour. Renaming the file breaks the policy.
+      - name: Sign in to NuGet.org
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: posty5
+
       - name: Publish to NuGet.org
         run: |
           dotnet nuget push ./nupkg/*.nupkg \
-            --api-key ${{ secrets.NUGET_API_KEY }} \
+            --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} \
             --source https://api.nuget.org/v3/index.json \
             --skip-duplicate
