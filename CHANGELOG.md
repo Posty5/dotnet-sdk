@@ -49,7 +49,7 @@ Needs the API release with the redirect mode; an older API refuses the new field
   throws `ArgumentException` before a request is sent. Needs the API with
   per-platform removal. The existing overload is unchanged.
 
-## Security hardening - unreleased (ships with Posty5.Core 5.0.0 and the packages' current unreleased versions)
+## Security hardening (Posty5.Core 5.0.0; Posty5.Webhooks, Posty5.HtmlHostingVariables and Posty5.HtmlHostingFormSubmission 4.0.1; the other packages' versions above and below)
 
 ### Security
 
